@@ -20,6 +20,7 @@ from __future__ import annotations # NEEDS TO BE FIRST LINE
 import json, os, sys
 from pathlib import Path
 import argparse
+import inspect
 import argcomplete
 import ast
 import datetime
@@ -59,6 +60,27 @@ def _user_config_dir(appname: str) -> Path:
     else:  # POSIX
         base = Path(os.environ.get("XDG_CONFIG_HOME", Path.home() / ".config"))
     return base / appname
+
+def _takes_namespace(func) -> bool:
+    """
+    _takes_namespace(): True if a CLI handler expects the parsed argparse.Namespace
+
+    Handlers merged in from ind are written as func(args) and read attributes off
+    the namespace; gen/data handlers take keyword arguments. A handler qualifies
+    only if it accepts exactly one positional parameter and no **kwargs.
+    """
+    try:
+        sig = inspect.signature(func)
+    except (TypeError, ValueError):
+        return False
+    params = list(sig.parameters.values())
+    if any(p.kind is inspect.Parameter.VAR_KEYWORD for p in params):
+        return False
+    positional = [p for p in params
+                  if p.kind in (inspect.Parameter.POSITIONAL_ONLY,
+                                inspect.Parameter.POSITIONAL_OR_KEYWORD)]
+    return len(positional) == 1 and positional[0].default is inspect.Parameter.empty
+
 
 def _maybe_show_first_run_notice(appname: str = "pyMUZ") -> None:
     """
@@ -206,7 +228,19 @@ def main():
     args = parser.parse_args()
     if args.command == 'autocomplete': # Run autocomplete script
         sys.exit(utils.run_bundled_script())
-    args_dict = vars(args)
-    func = args_dict.pop("func")
-    args_dict.pop("command", None)  # Remove 'command' if it exists (required for autocomplete)
-    func(**args_dict)
+
+    args_dict = dict(vars(args))          # copy: namespace handlers still need args intact
+    func = args_dict.pop("func", None)
+    args_dict.pop("command", None)        # 'command' exists only for autocomplete
+    if func is None:
+        parser.print_help()
+        return 1
+
+    # Two calling conventions coexist in this package. The gen/data handlers
+    # take keyword arguments, while the modules merged in from ind take the
+    # parsed argparse.Namespace and read nested subcommand dests off it
+    # (openfda_cmd, ct_cmd, naaccr_cmd, seer_cmd). Dispatch on the signature
+    # rather than hardcoding a list of command names.
+    if _takes_namespace(func):
+        return func(args)
+    return func(**args_dict)
