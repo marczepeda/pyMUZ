@@ -30,7 +30,7 @@ from rich.table import Table
 from rich.panel import Panel
 from rich import box
 
-from ind.clinical_trials import (
+from pyMUZ.clinical_trials import (
     ClinicalTrialsClient,
     ClinicalTrialsError,
     list_studies,

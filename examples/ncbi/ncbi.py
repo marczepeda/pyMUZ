@@ -2,7 +2,7 @@
 """
 NCBI Entrez API Examples CLI
 
-Quick demonstrations of the helpers in ind.ncbi.*
+Quick demonstrations of the helpers in pyMUZ.ncbi.*
 
 Usage examples:
   python ncbi.py esearch
@@ -22,10 +22,10 @@ You **must** provide a contact email either through the environment variable
 import os
 import json
 import argparse
-from ind.ncbi.client import NCBIConfig, EntrezClient
-from ind.ncbi import endpoints as ep
-from ind.ncbi import workflows as wf
-from ind.config import get_info
+from pyMUZ.ncbi.client import NCBIConfig, EntrezClient
+from pyMUZ.ncbi import endpoints as ep
+from pyMUZ.ncbi import workflows as wf
+from pyMUZ.config import get_info
 
 
 def get_client(args) -> EntrezClient:

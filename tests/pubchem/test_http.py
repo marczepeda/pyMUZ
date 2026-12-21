@@ -3,8 +3,8 @@ import json
 import pathlib
 
 import responses
-from ind.pubchem.client import PubChemClient
-from ind.pubchem.http import pug_fetch, PugRestError
+from pyMUZ.pubchem.client import PubChemClient
+from pyMUZ.pubchem.http import pug_fetch, PugRestError
 
 def test_accept_header_inferred_from_output(rsps, client: PubChemClient):
     url_prefix = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/2244/JSON"

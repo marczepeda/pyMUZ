@@ -1,7 +1,7 @@
 import os
 import pytest
 
-from ind.naaccr import (
+from pyMUZ.naaccr import (
     NAACCRClient,
     list_versions,
     search_data_items,

@@ -1,6 +1,6 @@
 import responses
-from ind.pubchem.client import PubChemClient
-from ind.pubchem.endpoints import (
+from pyMUZ.pubchem.client import PubChemClient
+from pyMUZ.pubchem.endpoints import (
     get_compound_record,
     get_compound_properties,
     get_synonyms,

@@ -16,16 +16,16 @@ import sys
 import argparse
 from pprint import pprint
 
-from ind.uspto_odp.client import USPTOClient
-from ind.uspto_odp.types import Pagination, SortOrder, Filter, RangeFilter, Sort
-from ind.uspto_odp.patent import (
+from pyMUZ.uspto_odp.client import USPTOClient
+from pyMUZ.uspto_odp.types import Pagination, SortOrder, Filter, RangeFilter, Sort
+from pyMUZ.uspto_odp.patent import (
     search_applications, download_search,
     get_application, get_meta_data, get_adjustment, get_assignment, get_attorney,
     get_continuity, get_foreign_priority, get_transactions, get_documents, get_associated_documents,
     get_status_codes,
 )
-from ind.uspto_odp.bulk import search_products, get_product
-from ind.uspto_odp.petitions import (
+from pyMUZ.uspto_odp.bulk import search_products, get_product
+from pyMUZ.uspto_odp.petitions import (
     search_decisions, download_search_decisions, get_decision
 )
 

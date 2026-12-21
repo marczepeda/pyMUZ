@@ -1,4 +1,4 @@
-from ind.pubchem.urls import pug_rest_url
+from pyMUZ.pubchem.urls import pug_rest_url
 
 def test_basic_url_compound_json():
     url = pug_rest_url(

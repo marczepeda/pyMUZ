@@ -16,7 +16,7 @@ import time
 import types
 import pytest
 from unittest.mock import MagicMock, patch
-from ind.uspto_odp.client import USPTOClient, RateLimitError
+from pyMUZ.uspto_odp.client import USPTOClient, RateLimitError
 import contextlib
 
 

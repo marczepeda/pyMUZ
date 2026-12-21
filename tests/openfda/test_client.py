@@ -1,8 +1,8 @@
 import os
 import pytest
 
-from ind.openfda.client import OpenFDAClient
-from ind.openfda import drug
+from pyMUZ.openfda.client import OpenFDAClient
+from pyMUZ.openfda import drug
 
 LIVE = os.getenv("OPENFDA_LIVE") == "1"
 

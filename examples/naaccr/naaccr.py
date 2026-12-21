@@ -22,7 +22,7 @@ from typing import Any, Dict, List, Optional
 import argparse
 import sys
 
-from ind.naaccr import (
+from pyMUZ.naaccr import (
     NAACCRClient,
     list_versions,
     search_data_items,

@@ -4,7 +4,7 @@ import os
 import pytest
 import responses
 
-from ind.pubchem.client import PubChemClient
+from pyMUZ.pubchem.client import PubChemClient
 
 @pytest.fixture
 def client():

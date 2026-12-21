@@ -1,9 +1,9 @@
 """
-Examples: Using the ind.pubchem module
+Examples: Using the pyMUZ.pubchem module
 ======================================
 
 This script demonstrates common PubChem PUG REST API operations
-using the `ind.pubchem` package, which provides structured access
+using the `pyMUZ.pubchem` package, which provides structured access
 through the PubChemClient, endpoints, and pug_fetch() utility.
 
 Requirements:
@@ -13,8 +13,8 @@ Documentation:
     https://pubchem.ncbi.nlm.nih.gov/rest/pug
 """
 
-from ind.pubchem.client import PubChemClient
-from ind.pubchem.endpoints import (
+from pyMUZ.pubchem.client import PubChemClient
+from pyMUZ.pubchem.endpoints import (
     get_compound_record,
     get_compound_properties,
     get_synonyms,
@@ -22,7 +22,7 @@ from ind.pubchem.endpoints import (
     get_assaysummary,
     fast_search,
 )
-from ind.pubchem.http import pug_fetch
+from pyMUZ.pubchem.http import pug_fetch
 from pprint import pprint
 
 

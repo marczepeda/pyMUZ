@@ -2,7 +2,7 @@
 """
 SEER API Examples CLI
 
-Quick demonstrations of the helpers in ind.seer.*
+Quick demonstrations of the helpers in pyMUZ.seer.*
 
 Usage examples:
   python seer.py versions
@@ -29,8 +29,8 @@ import sys
 from typing import Any, Dict, Optional, Sequence
 from pprint import pprint
 
-from ind.seer.client import SeerClient
-from ind.seer import (
+from pyMUZ.seer.client import SeerClient
+from pyMUZ.seer import (
     glossary as seer_glossary,
     disease as seer_disease,
     hcpcs as seer_hcpcs,
@@ -236,7 +236,7 @@ def cmd_hcpcs_search(client: SeerClient, args: argparse.Namespace) -> None:
 # ------------------------- argparse wiring -------------------------
 
 def build_parser() -> argparse.ArgumentParser:
-    p = argparse.ArgumentParser(description="SEER API examples (ind.seer)")
+    p = argparse.ArgumentParser(description="SEER API examples (pyMUZ.seer)")
     p.add_argument("--base-url", default="https://api.seer.cancer.gov", help="Override SEER base URL")
     p.add_argument("--timeout", type=float, default=30.0, help="HTTP timeout (s)")
     p.add_argument("--api-key", help="NCI SEER API key (or set SEER_API_KEY env var)")

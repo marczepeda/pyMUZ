@@ -9,9 +9,9 @@ import pytest
 # We avoid importing Bio.Entrez for the test environment; instead we monkeypatch
 # your endpoints to call our fake Entrez.* functions via the client wrapper.
 
-from ind.ncbi.client import EntrezClient, NCBIConfig
-from ind.ncbi import endpoints as ep
-from ind.ncbi import workflows as wf
+from pyMUZ.ncbi.client import EntrezClient, NCBIConfig
+from pyMUZ.ncbi import endpoints as ep
+from pyMUZ.ncbi import workflows as wf
 
 class FakeHandle(io.StringIO):
     def close(self):
@@ -68,8 +68,8 @@ def fake_entrez(monkeypatch):
     # Patch in our FakeEntrez and a JSON parser for parse_xml
     fe = FakeEntrez()
 
-    from ind.ncbi import client as client_mod
-    from ind.ncbi import utils as utils_mod
+    from pyMUZ.ncbi import client as client_mod
+    from pyMUZ.ncbi import utils as utils_mod
 
     # Redirect Entrez.* used by client.call(...)
     # We'll monkeypatch at the module attribute level used by endpoints.

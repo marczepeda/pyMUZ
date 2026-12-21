@@ -95,7 +95,7 @@ def _maybe_show_first_run_notice(appname: str = "pyMUZ") -> None:
         return
 
     # ---- Your message goes here ----
-    rprint("[green]\nRecommended post-install:\n\n  1) pyMUZ autocomplete\n     Follow CLI instructions\n\n  2) conda create -n umi_tools umi_tools cutadapt samtools bowtie2 fgbio\n     Required for pyMUZ fastq {extract_umis,trim_motifs,make_sams,make_bams,bam_umi_tags,group_umis,consensus_umis,bam_to_fastq}\n[/green]",
+    rprint("[green]\nRecommended post-install:\n\n  1) pyMUZ autocomplete\n     Follow CLI instructions\n[/green]",
            file=sys.stderr,
     )
     # --------------------------------

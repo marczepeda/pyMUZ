@@ -4,9 +4,9 @@ import io
 import json
 import types
 import pytest
-from ind.ncbi.client import EntrezClient, NCBIConfig
-from ind.ncbi import endpoints as ep
-from ind.ncbi import utils as utils_mod
+from pyMUZ.ncbi.client import EntrezClient, NCBIConfig
+from pyMUZ.ncbi import endpoints as ep
+from pyMUZ.ncbi import utils as utils_mod
 
 class FakeHandle(io.StringIO):
     def close(self): super().close()

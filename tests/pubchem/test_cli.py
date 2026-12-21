@@ -3,7 +3,7 @@ import sys
 from pathlib import Path
 import responses
 
-from ind.pubchem.cli import run_pubchem
+from pyMUZ.pubchem.cli import run_pubchem
 
 def test_cli_pubchem_to_stdout(rsps, tmp_path, monkeypatch):
     # Arrange a fake GET that returns JSON

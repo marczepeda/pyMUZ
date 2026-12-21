@@ -11,7 +11,7 @@ import os
 import typing as t
 import pytest
 
-from ind.clinical_trials import (
+from pyMUZ.clinical_trials import (
     ClinicalTrialsClient,
     ClinicalTrialsError,
     # studies

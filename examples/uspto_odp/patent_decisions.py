@@ -1,6 +1,6 @@
-from ind.uspto_odp.client import USPTOClient
-from ind.uspto_odp.types import Pagination, SortOrder, Filter, RangeFilter, Sort
-from ind.uspto_odp.petitions.decisions import search_decisions, download_search_decisions, get_decision
+from pyMUZ.uspto_odp.client import USPTOClient
+from pyMUZ.uspto_odp.types import Pagination, SortOrder, Filter, RangeFilter, Sort
+from pyMUZ.uspto_odp.petitions.decisions import search_decisions, download_search_decisions, get_decision
 import sys
 from pprint import pprint
 

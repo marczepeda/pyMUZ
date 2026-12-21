@@ -15,7 +15,7 @@ class DummyClient:
     pass
 
 # -------------------- GLOSSARY --------------------
-from ind.seer import glossary as seer_glossary
+from pyMUZ.seer import glossary as seer_glossary
 
 def test_glossary_list(monkeypatch):
     calls = _install_spy(monkeypatch, seer_glossary)
@@ -58,7 +58,7 @@ def test_glossary_versions(monkeypatch):
     assert calls[0][1] == "versions"
 
 # -------------------- DISEASE --------------------
-from ind.seer import disease as seer_disease
+from pyMUZ.seer import disease as seer_disease
 
 def test_disease_list(monkeypatch):
     calls = _install_spy(monkeypatch, seer_disease)
@@ -114,7 +114,7 @@ def test_disease_site_categories_and_versions(monkeypatch):
     assert calls[1][1] == "versions"
 
 # -------------------- HCPCS --------------------
-from ind.seer import hcpcs as seer_hcpcs
+from pyMUZ.seer import hcpcs as seer_hcpcs
 
 def test_hcpcs_list_and_code(monkeypatch):
     calls = _install_spy(monkeypatch, seer_hcpcs)
@@ -124,7 +124,7 @@ def test_hcpcs_list_and_code(monkeypatch):
     assert calls[1][1] == "code/J9035"
 
 # -------------------- MPH --------------------
-from ind.seer import mph as seer_mph
+from pyMUZ.seer import mph as seer_mph
 
 def test_mph_group_and_groups(monkeypatch):
     calls = _install_spy(monkeypatch, seer_mph)
@@ -134,7 +134,7 @@ def test_mph_group_and_groups(monkeypatch):
     assert calls[1][1] == "groups"
 
 # -------------------- NAACCR (SEER) --------------------
-from ind.seer import naaccr as seer_naaccr
+from pyMUZ.seer import naaccr as seer_naaccr
 
 def test_naaccr_items_and_by_id_and_versions(monkeypatch):
     calls = _install_spy(monkeypatch, seer_naaccr)
@@ -146,7 +146,7 @@ def test_naaccr_items_and_by_id_and_versions(monkeypatch):
     assert calls[2][1] == "versions"
 
 # -------------------- NDC --------------------
-from ind.seer import ndc as seer_ndc
+from pyMUZ.seer import ndc as seer_ndc
 
 def test_ndc_list_and_code(monkeypatch):
     calls = _install_spy(monkeypatch, seer_ndc)
@@ -158,7 +158,7 @@ def test_ndc_list_and_code(monkeypatch):
     assert calls[1][1] == "code/50242-060-01"
 
 # -------------------- RECODE --------------------
-from ind.seer import recode as seer_recode
+from pyMUZ.seer import recode as seer_recode
 
 def test_recode_sitegroup_and_algorithms(monkeypatch):
     calls = _install_spy(monkeypatch, seer_recode)
@@ -169,7 +169,7 @@ def test_recode_sitegroup_and_algorithms(monkeypatch):
     assert calls[1][1] == "sitegroup/algorithms"
 
 # -------------------- RX --------------------
-from ind.seer import rx as seer_rx
+from pyMUZ.seer import rx as seer_rx
 
 def test_rx_list_and_helpers(monkeypatch):
     calls = _install_spy(monkeypatch, seer_rx)
@@ -189,7 +189,7 @@ def test_rx_list_and_helpers(monkeypatch):
     assert calls[6][1] == "versions"
 
 # -------------------- STAGING --------------------
-from ind.seer import staging as seer_staging
+from pyMUZ.seer import staging as seer_staging
 
 def test_staging_all_endpoints(monkeypatch):
     calls = _install_spy(monkeypatch, seer_staging)
@@ -219,7 +219,7 @@ def test_staging_all_endpoints(monkeypatch):
     assert calls[15][1] == "algorithms"
 
 # -------------------- SURGERY --------------------
-from ind.seer import surgery as seer_surgery
+from pyMUZ.seer import surgery as seer_surgery
 
 def test_surgery_table_and_tables(monkeypatch):
     calls = _install_spy(monkeypatch, seer_surgery)

@@ -41,7 +41,7 @@ dependencies = [
 ]
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "responses"]
 
 [project.scripts]
 pyMUZ = "pyMUZ.main:main"
@@ -58,10 +58,16 @@ include-package-data = true
 where = ["src"]
 
 [tool.setuptools.package-data]
-"pyMUZ.resources" = ["icon/*"]
+"pyMUZ.resources" = ["icon/*", "molstar/*"]
 "pyMUZ.scripts" = ["*.sh"]
 
 [tool.setuptools_scm]
 version_scheme = "post-release"
 local_scheme = "no-local-version"
 write_to = "src/pyMUZ/_version.py"
+
+[tool.pytest.ini_options]
+# test files share basenames across subdirectories (tests/*/test_endpoints.py),
+# so use importlib import mode rather than the legacy prepend mode
+addopts = "--import-mode=importlib"
+testpaths = ["tests"]

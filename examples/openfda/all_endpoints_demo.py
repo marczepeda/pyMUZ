@@ -1,5 +1,5 @@
 """
-All OpenFDA endpoint examples for the ind.openfda package.
+All OpenFDA endpoint examples for the pyMUZ.openfda package.
 
 Run examples with:
     python examples/openfda/all_endpoints_demo.py            # anonymous
@@ -18,7 +18,7 @@ from pprint import pprint
 from typing import Any
 
 import requests
-from ind.openfda.client import OpenFDAClient
+from pyMUZ.openfda.client import OpenFDAClient
 
 
 def parse_args(argv: list[str] | None = None) -> argparse.Namespace:
@@ -51,7 +51,7 @@ def main(argv: list[str] | None = None) -> int:
     use_count = ns.count
     print(f"Using API key: {'yes' if api_key else 'no'}  |  Using count mode: {use_count}")
 
-    from ind.openfda import drug, animal_veterinary as av, device, food, cosmetic, tobacco, other, transparency
+    from pyMUZ.openfda import drug, animal_veterinary as av, device, food, cosmetic, tobacco, other, transparency
 
     def maybe_count(path: str, field: str):
         if use_count:

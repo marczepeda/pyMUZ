@@ -2,7 +2,7 @@ import os
 import pytest
 import requests
 
-from ind.openfda.client import OpenFDAClient
+from pyMUZ.openfda.client import OpenFDAClient
 
 LIVE = os.getenv("OPENFDA_LIVE") == "1"
 
