@@ -203,7 +203,7 @@ def _write_device_recalls_csv(rows: list[dict], output_csv: Path) -> None:
     ]
     _write_csv_rows(rows, output_csv, preferred)
 
-def _write_device_registrationlisting_csv(rows: list[dict], output_csv: Path) -> None:
+def _write_device_registration_listing_csv(rows: list[dict], output_csv: Path) -> None:
     preferred = [
         "registration_number","fei_number","registration_status_code",
         "initial_importer_flag","reg_expiry_date_year",
@@ -229,5 +229,18 @@ def _write_transparency_crl_csv(rows: list[dict], output_csv: Path) -> None:
         "company_rep",
         "company_address",
         "file_name",
+    ]
+    _write_csv_rows(rows, output_csv, preferred)
+
+def _write_uspto_patents_csv(rows: list[dict], output_csv: Path) -> None:
+    preferred = [
+        "patent_number",
+        "application_number",
+        "title",
+        "assignee",
+        "applicant",
+        "application_type",
+        "filing_date",
+        "publication_date",
     ]
     _write_csv_rows(rows, output_csv, preferred)

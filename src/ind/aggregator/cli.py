@@ -14,7 +14,8 @@ from .orchrestator import build_company_intel
 
 ## Render
 from .render.csv import (_write_drugs_csv, _write_ndc_csv, _write_adverse_events_csv, _write_enforcements_csv, _write_labels_csv, _write_shortages_csv, 
-                         _write_devices_csv, _write_device_events_csv, _write_device_enforcements_csv, _write_device_recalls_csv, _write_device_registrationlisting_csv, _write_transparency_crl_csv)
+                         _write_devices_csv, _write_device_events_csv, _write_device_enforcements_csv, _write_device_recalls_csv, _write_device_registration_listing_csv, _write_transparency_crl_csv, 
+                         _write_uspto_patents_csv)
 from .render.html import _render_html
 
 def _safe_company(name: str) -> str:
@@ -59,10 +60,12 @@ def _run(**kwargs) -> None:
     data_dir = out_dir / company_dirname
 
     ## Category level
-    drug_dir = data_dir / "Drug"
-    device_dir = data_dir / "Device"
-    transparency_dir = data_dir / "Transparency"
+    drug_dir = data_dir / "openFDA" / "Drug"
+    device_dir = data_dir / "openFDA" / "Device"
+    transparency_dir = data_dir / "openFDA" / "Transparency"
     
+    uspto_dir = data_dir / "USPTO" / "Patent"
+
     ## Endpoint level
     drug_approved_dir = drug_dir / "Approved"
     drug_ndc_dir = drug_dir / "NDC Directory"
@@ -75,10 +78,12 @@ def _run(**kwargs) -> None:
     device_adverse_dir = device_dir / "Adverse Events"
     device_enforcement_dir = device_dir / "Enforcement"
     device_recalls_dir = device_dir / "Recalls"
-    device_registrationlisting_dir = device_dir / "Registration Listing"
+    device_registration_listing_dir = device_dir / "Registration Listing"
 
     crl_dir = transparency_dir / "Complete Response Letters"
     
+    uspto_patents_dir = uspto_dir / "Patent Applications"
+
     mkdir(drug_approved_dir)
     mkdir(drug_ndc_dir)
     mkdir(drug_adverse_dir)
@@ -90,9 +95,11 @@ def _run(**kwargs) -> None:
     mkdir(device_adverse_dir)
     mkdir(device_enforcement_dir)
     mkdir(device_recalls_dir)
-    mkdir(device_registrationlisting_dir)
+    mkdir(device_registration_listing_dir)
 
     mkdir(crl_dir)
+
+    mkdir(uspto_patents_dir)
 
     # File paths
     ## Company level
@@ -139,14 +146,18 @@ def _run(**kwargs) -> None:
     device_recalls_csv_path = device_recalls_dir / "Recalls.csv"
     device_recalls_json_path = device_recalls_dir / "Recalls.json"
 
-    device_registrationlisting_html_path = device_dir / "Registration Listing.html"
-    device_registrationlisting_csv_path = device_registrationlisting_dir / "Registration Listing.csv"
-    device_registrationlisting_json_path = device_registrationlisting_dir / "Registration Listing.json"
+    device_registration_listing_html_path = device_dir / "Registration Listing.html"
+    device_registration_listing_csv_path = device_registration_listing_dir / "Registration Listing.csv"
+    device_registration_listing_json_path = device_registration_listing_dir / "Registration Listing.json"
 
     crl_html_path = transparency_dir / "Complete Response Letters.html"
     crl_csv_path = crl_dir / "Complete Response Letters.csv"
     crl_json_path = crl_dir / "Complete Response Letters.json"
     
+    uspto_patents_html_path = uspto_dir / "Patent Applications.html"
+    uspto_patents_csv_path = uspto_patents_dir / "Patent Applications.csv"
+    uspto_patents_json_path = uspto_patents_dir / "Patent Applications.json"
+
     # Ensure the icon exists in both drug/device subfolders and link to it from the HTML
     with pkg_resources.path(icon_pkg, "fda.svg") as svg_path:
         shutil.copy(svg_path, drug_approved_dir / "fda.svg")
@@ -159,8 +170,11 @@ def _run(**kwargs) -> None:
         shutil.copy(svg_path, device_adverse_dir / "fda.svg")
         shutil.copy(svg_path, device_enforcement_dir / "fda.svg")
         shutil.copy(svg_path, device_recalls_dir / "fda.svg")
-        shutil.copy(svg_path, device_registrationlisting_dir / "fda.svg")
+        shutil.copy(svg_path, device_registration_listing_dir / "fda.svg")
         shutil.copy(svg_path, crl_dir / "fda.svg")
+
+    with pkg_resources.path(icon_pkg, "uspto.svg") as svg_path:
+        shutil.copy(svg_path, uspto_patents_dir / "uspto.svg")
 
     # Write JSON, CSV, and HTML
     ## Drug
@@ -306,18 +320,18 @@ def _run(**kwargs) -> None:
     device_recalls_html_path.write_text(device_recalls_html, encoding="utf-8")
 
     ### Registration Listing
-    device_registrationlisting_json = {
+    device_registration_listing_json = {
         "company": intel.get("company", args.company),
         "device_registration_listing": intel.get("device_registration_listing") or [],
     }
-    device_registrationlisting_json_path.write_text(json.dumps(device_registrationlisting_json, indent=2), encoding="utf-8")
-    _write_device_registrationlisting_csv(intel.get("device_registration_listing") or [], device_registrationlisting_csv_path)
-    device_registrationlisting_html = _render_html(
+    device_registration_listing_json_path.write_text(json.dumps(device_registration_listing_json, indent=2), encoding="utf-8")
+    _write_device_registration_listing_csv(intel.get("device_registration_listing") or [], device_registration_listing_csv_path)
+    device_registration_listing_html = _render_html(
         intel,
-        icon_href=str(device_registrationlisting_dir / "fda.svg"),
-        show_device_registrationlisting=True,
+        icon_href=str(device_registration_listing_dir / "fda.svg"),
+        show_device_registration_listing=True,
     )
-    device_registrationlisting_html_path.write_text(device_registrationlisting_html, encoding="utf-8")
+    device_registration_listing_html_path.write_text(device_registration_listing_html, encoding="utf-8")
 
     ## Transparency CRL
     crl_json = {
@@ -333,6 +347,22 @@ def _run(**kwargs) -> None:
         show_transparency_crl=True,
     )
     crl_html_path.write_text(crl_html, encoding="utf-8")
+
+    ## USPTO
+    ## Patent Applications
+    uspto_patents_json = {
+        "company": intel.get("company", args.company),
+        "uspto_patents": intel.get("uspto_patents") or [],
+    }
+    uspto_patents_json_path.write_text(json.dumps(uspto_patents_json, indent=2), encoding="utf-8")
+    _write_uspto_patents_csv(intel.get("uspto_patents") or [], uspto_patents_csv_path)
+
+    uspto_patents_html = _render_html(
+        intel,
+        icon_href=str(uspto_patents_dir / "uspto.svg"),
+        show_uspto_patents=True,
+    )
+    uspto_patents_html_path.write_text(uspto_patents_html, encoding="utf-8")
 
     # Create a per-company HTML index that previews all generated HTML in subdirectories
     company_index_path = make_html_index(
@@ -388,13 +418,17 @@ def _run(**kwargs) -> None:
     print(f"Wrote {device_recalls_json_path}")
     print(f"Wrote {device_recalls_html_path}")
 
-    print(f"Wrote {device_registrationlisting_csv_path}")
-    print(f"Wrote {device_registrationlisting_json_path}")
-    print(f"Wrote {device_registrationlisting_html_path}")
+    print(f"Wrote {device_registration_listing_csv_path}")
+    print(f"Wrote {device_registration_listing_json_path}")
+    print(f"Wrote {device_registration_listing_html_path}")
 
     print(f"Wrote {crl_csv_path}")
     print(f"Wrote {crl_json_path}")
     print(f"Wrote {crl_html_path}")
+
+    print(f"Wrote {uspto_patents_csv_path}")
+    print(f"Wrote {uspto_patents_json_path}")
+    print(f"Wrote {uspto_patents_html_path}")
 
     print(f"Wrote {company_index_path}")
 

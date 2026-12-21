@@ -74,6 +74,10 @@ def _build_request_dict(
     if fields:
         req["fields"] = list(fields)
     if pagination:
+        # API supports query params `offset`/`limit` (Swagger) and some deployments
+        # also accept a nested `pagination` object. Send both for compatibility.
+        req["offset"] = pagination.offset
+        req["limit"] = pagination.limit
         req["pagination"] = {"offset": pagination.offset, "limit": pagination.limit}
     if facets:
         req["facets"] = list(facets)

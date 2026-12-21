@@ -28,7 +28,7 @@ version_tuple: VERSION_TUPLE
 commit_id: COMMIT_ID
 __commit_id__: COMMIT_ID
 
-__version__ = version = '0.0.post17'
-__version_tuple__ = version_tuple = (0, 0, 'post17')
+__version__ = version = '0.0.post18'
+__version_tuple__ = version_tuple = (0, 0, 'post18')
 
-__commit_id__ = commit_id = 'g0fbbc1a95'
+__commit_id__ = commit_id = 'ge077697f4'

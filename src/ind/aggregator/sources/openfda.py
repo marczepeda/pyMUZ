@@ -640,7 +640,7 @@ def _flatten_device_recalls(records: List[Dict[str, Any]]) -> List[Dict[str, Any
     return rows
 
 # Retrieve device registration & listing records for a company
-def _search_device_registrationlisting(company: str, limit: int = 1000) -> List[Dict[str, Any]]:
+def _search_device_registration_listing(company: str, limit: int = 1000) -> List[Dict[str, Any]]:
     client = OpenFDAClient()
     q_company = company.upper()
 
@@ -660,7 +660,7 @@ def _search_device_registrationlisting(company: str, limit: int = 1000) -> List[
         raise
 
 
-def _flatten_device_registrationlisting(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+def _flatten_device_registration_listing(records: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
     rows: List[Dict[str, Any]] = []
 
     def join_list(x) -> str:

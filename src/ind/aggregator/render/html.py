@@ -12,8 +12,9 @@ def _render_html(
     show_device_adverse_events: bool = False,
     show_device_enforcements: bool = False,
     show_device_recalls: bool = False,
-    show_device_registrationlisting: bool = False,
+    show_device_registration_listing: bool = False,
     show_transparency_crl: bool = False,
+    show_uspto_patents: bool = False,
 ) -> str:
     # Minimal standalone HTML (no server). Style kept compact.
     def esc(s):
@@ -255,7 +256,7 @@ def _render_html(
         f"<td data-col='device_class'>{esc(str(d.get('device_class','')))}</td>"
         f"<td data-col='regulation_number'>{esc(str(d.get('regulation_number','')))}</td>"
         f"</tr>"
-        for d in (data.get("device_registrationlisting") or [])
+        for d in (data.get("device_registration_listing") or [])
     ) or "<tr><td colspan=16>(none)</td></tr>"
 
     transparency_crl_rows = "\n".join(
@@ -270,6 +271,20 @@ def _render_html(
         f"</tr>"
         for d in (data.get("transparency_crl") or [])
     ) or "<tr><td colspan=7>(none)</td></tr>"
+
+    uspto_patents_rows = "\n".join(
+        f"<tr>"
+        f"<td data-col='patent_number'>{esc(str(d.get('patent_number','')))}</td>"
+        f"<td data-col='application_number'>{esc(str(d.get('application_number','')))}</td>"
+        f"<td data-col='title'>{esc(str(d.get('title','')))}</td>"
+        f"<td data-col='assignee'>{esc(str(d.get('assignee','')))}</td>"
+        f"<td data-col='applicant'>{esc(str(d.get('applicant','')))}</td>"
+        f"<td data-col='application_type'>{esc(str(d.get('application_type','')))}</td>"
+        f"<td data-col='filing_date'>{esc(str(d.get('filing_date','')))}</td>"
+        f"<td data-col='publication_date'>{esc(str(d.get('publication_date','')))}</td>"
+        f"</tr>"
+        for d in (data.get("uspto_patents") or [])
+    ) or "<tr><td colspan=8>(none)</td></tr>"
 
     company_esc = esc(data.get('company', ''))
 
@@ -751,6 +766,37 @@ def _render_html(
   </div>
 """
 
+    uspto_patents_card = """
+  <div class="card">
+    <h3 class="title">USPTO: Patent Applications</h3>
+    <table id="uspto-patents-table">
+      <thead>
+        <tr>
+          <th data-sort="patent_number" title="Click to sort">Patent #</th>
+          <th data-sort="application_number" title="Click to sort">Application #</th>
+          <th data-sort="title" title="Click to sort">Title</th>
+          <th data-sort="assignee" title="Click to sort">Assignee</th>
+          <th data-sort="applicant" title="Click to sort">Applicant</th>
+          <th data-sort="application_type" title="Click to sort">Type</th>
+          <th data-sort="filing_date" title="Click to sort">Filing Date</th>
+          <th data-sort="publication_date" title="Click to sort">Publication Date</th>
+        </tr>
+        <tr class="filters">
+          <th><select data-filter="patent_number"><option value="">All</option></select></th>
+          <th><select data-filter="application_number"><option value="">All</option></select></th>
+          <th><select data-filter="title"><option value="">All</option></select></th>
+          <th><select data-filter="assignee"><option value="">All</option></select></th>
+          <th><select data-filter="applicant"><option value="">All</option></select></th>
+          <th><select data-filter="application_type"><option value="">All</option></select></th>
+          <th><select data-filter="filing_date"><option value="">All</option></select></th>
+          <th><select data-filter="publication_date"><option value="">All</option></select></th>
+        </tr>
+      </thead>
+      <tbody>__USPTO_PATENTS_ROWS__</tbody>
+    </table>
+  </div>
+"""
+
     init_calls = []
     if show_drug_approved:
         init_calls.append("  initTable('drugs-table');")
@@ -772,10 +818,12 @@ def _render_html(
         init_calls.append("  initTable('device-enforcement-table');")
     if show_device_recalls:
         init_calls.append("  initTable('device-recall-table');")
-    if show_device_registrationlisting:
+    if show_device_registration_listing:
         init_calls.append("  initTable('device-reglist-table');")
     if show_transparency_crl:
         init_calls.append("  initTable('transparency-crl-table');")
+    if show_uspto_patents:
+        init_calls.append("  initTable('uspto-patents-table');")
 
     html_tpl = """<!doctype html>
 <html>
@@ -810,7 +858,7 @@ tr.filters select {
 <body>
 <header><strong>IND __COMPANY__</strong></header>
 <div class="container">
-__DRUG_CARD____DEVICE_CARD____DEVICE_EVENT_CARD____NDC_CARD____ADVERSE_CARD____ENFORCEMENT_CARD____LABEL_CARD____SHORTAGES_CARD____DEVICE_ENFORCEMENT_CARD____DEVICE_RECALL_CARD____DEVICE_REGLIST_CARD____TRANSPARENCY_CRL_CARD__
+__DRUG_CARD____DEVICE_CARD____DEVICE_EVENT_CARD____NDC_CARD____ADVERSE_CARD____ENFORCEMENT_CARD____LABEL_CARD____SHORTAGES_CARD____DEVICE_ENFORCEMENT_CARD____DEVICE_RECALL_CARD____DEVICE_REGLIST_CARD____TRANSPARENCY_CRL_CARD____USPTO_PATENTS_CARD__
 </div>
 <script>
 (function() {
@@ -963,8 +1011,9 @@ __INIT_CALLS__
         .replace("__DEVICE_EVENT_CARD__", device_event_card if show_device_adverse_events else "")
         .replace("__DEVICE_ENFORCEMENT_CARD__", device_enforcement_card if show_device_enforcements else "")
         .replace("__DEVICE_RECALL_CARD__", device_recall_card if show_device_recalls else "")
-        .replace("__DEVICE_REGLIST_CARD__", device_reglist_card if show_device_registrationlisting else "")
+        .replace("__DEVICE_REGLIST_CARD__", device_reglist_card if show_device_registration_listing else "")
         .replace("__TRANSPARENCY_CRL_CARD__", transparency_crl_card if show_transparency_crl else "")
+        .replace("__USPTO_PATENTS_CARD__", uspto_patents_card if show_uspto_patents else "")
         .replace("__DRUGS_ROWS__", drugs_rows)
         .replace("__NDC_ROWS__", ndc_rows)
         .replace("__ADVERSE_ROWS__", adverse_rows)
@@ -977,5 +1026,6 @@ __INIT_CALLS__
         .replace("__DEVICE_RECALL_ROWS__", device_recall_rows)
         .replace("__DEVICE_REGLIST_ROWS__", device_reglist_rows)
         .replace("__TRANSPARENCY_CRL_ROWS__", transparency_crl_rows)
+        .replace("__USPTO_PATENTS_ROWS__", uspto_patents_rows)
         .replace("__INIT_CALLS__", "\n".join(init_calls))
     )

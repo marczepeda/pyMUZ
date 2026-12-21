@@ -4,12 +4,13 @@ from typing import Any, Dict, List
 
 from .sources.openfda import (_search_sponsor, _search_ndc_directory, _search_drug_adverse_events, _search_drug_enforcements, _search_drug_shortages, _search_drug_labels,
                              _flatten_approved_drugs, _flatten_ndc_directory, _flatten_drug_adverse_events, _flatten_drug_enforcements, _flatten_drug_shortages, _flatten_drug_labels,
-                             _search_device_510k, _search_device_pma, _search_device_adverse_events, _search_device_enforcements, _search_device_recalls, _search_device_registrationlisting,
-                             _flatten_510k, _flatten_pma, _flatten_device_adverse_events, _flatten_device_enforcements, _flatten_device_recalls, _flatten_device_registrationlisting,
+                             _search_device_510k, _search_device_pma, _search_device_adverse_events, _search_device_enforcements, _search_device_recalls, _search_device_registration_listing,
+                             _flatten_510k, _flatten_pma, _flatten_device_adverse_events, _flatten_device_enforcements, _flatten_device_recalls, _flatten_device_registration_listing,
                              _search_transparency_crl, _flatten_transparency_crl)
+from .sources.uspto import _search_uspto_patents, _flatten_uspto_patents
 
 @dataclass
-class CompanyOpenFDAIntel:
+class CompanyIntel:
     company: str
     drugs_approved: List[Dict[str, Any]]
     ndc_directory: List[Dict[str, Any]]
@@ -22,8 +23,9 @@ class CompanyOpenFDAIntel:
     device_adverse_events: List[Dict[str, Any]]
     device_enforcements: List[Dict[str, Any]]
     device_recalls: List[Dict[str, Any]]
-    device_registrationlisting: List[Dict[str, Any]]
+    device_registration_listing: List[Dict[str, Any]]
     transparency_crl: List[Dict[str, Any]]
+    uspto_patents: List[Dict[str, Any]]
 
     def dict(self) -> Dict[str, Any]:
         return asdict(self)
@@ -69,13 +71,16 @@ def build_company_intel(company: str, *, max_records: int = 1000) -> CompanyOpen
     dev_recall_records = _search_device_recalls(company, limit=max_records)
     device_recalls = _flatten_device_recalls(dev_recall_records)
 
-    reglist_records = _search_device_registrationlisting(company, limit=max_records)
-    device_registrationlisting = _flatten_device_registrationlisting(reglist_records)
+    reglist_records = _search_device_registration_listing(company, limit=max_records)
+    device_registration_listing = _flatten_device_registration_listing(reglist_records)
 
     crl_records = _search_transparency_crl(company, limit=max_records)
     transparency_crl = _flatten_transparency_crl(crl_records)
 
-    return CompanyOpenFDAIntel(
+    uspto_resp = _search_uspto_patents(company, limit=max_records)
+    uspto_patents = _flatten_uspto_patents(uspto_resp)
+
+    return CompanyIntel(
         company=company,
         drugs_approved=drugs,
         devices_510k=dev_510k,
@@ -88,6 +93,7 @@ def build_company_intel(company: str, *, max_records: int = 1000) -> CompanyOpen
         device_adverse_events=device_adverse_events,
         device_enforcements=device_enforcements,
         device_recalls=device_recalls,
-        device_registrationlisting=device_registrationlisting,
+        device_registration_listing=device_registration_listing,
         transparency_crl=transparency_crl,
+        uspto_patents=uspto_patents,
     )
