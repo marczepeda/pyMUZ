@@ -21,11 +21,11 @@
     import pyMUZ.bio.qPCR as qPCR
     import pyMUZ.bio.genbank as gb
     ```
-- dat: interacting with databases.
+- data: interacting with databases.
     ```shell
-    import pyMUZ.dat.cosmic as co
-    import pyMUZ.dat.cvar as cv
-    import pyMUZ.dat.bls as bls
+    import pyMUZ.data.cosmic as co
+    import pyMUZ.data.cvar as cv
+    import pyMUZ.data.bls as bls
     ```
 
 ## Instructions

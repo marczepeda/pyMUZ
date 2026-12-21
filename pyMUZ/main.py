@@ -23,8 +23,8 @@ from .gen import plot as p
 from .gen import stat as st
 from .gen import cli
 
-from .dat import cosmic as co 
-from .dat import cvar
+from .data import cosmic as co 
+from .data import cvar
 
 from .bio import ngs
 from .bio import transfect as tf
@@ -598,7 +598,7 @@ def main():
     parser_cli_smaller_fastq.set_defaults(func=cli.smaller_fastq)
 
     '''
-    edms.dat.cosmic:
+    edms.data.cosmic:
     - mutations(): returns COSMIC mutations dataframe for a given gene
     - cds_group(): plot COSMIC mutations histogram with CDS regions highlighted in different colors
     - priority_muts(): returns the shared sequences library dataframe with priority mutations
@@ -662,7 +662,7 @@ def main():
     parser_editor_muts.set_defaults(func=co.editor_mutations)
 
     '''
-    edms.dat.cvar:
+    edms.data.cvar:
     - mutations(): returns ClinVar mutations dataframe for a given gene
     - priority_muts: returns the shared sequences library dataframe with priority mutations
     - priority_edits(): returns a dataframe with the most clinically-relevant prime edits to prioritize from the shared sequences library
