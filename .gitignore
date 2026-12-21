@@ -180,6 +180,9 @@ cython_debug/
 
 # Icon must end with two \r
 Icon
+# ...but not the packaged icon assets: macOS filesystems are
+# case-insensitive, so the rule above also matches resources/icon/
+!src/pyMUZ/resources/icon/
 
 # Thumbnails
 ._*
