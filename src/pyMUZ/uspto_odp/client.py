@@ -100,7 +100,7 @@ def _build_session(api_key: Optional[str]=None) -> requests.Session:
         raise ApiError("""USPTO_API_KEY not provided; either...
   - pass api_key to USPTOClient
   - set USPTO_API_KEY environment variable: export USPTO_API_KEY=your_api_key
-  - set USPTO_API_KEY in configuration: ind config set --id USPTO_API_KEY --info your_api_key
+  - set USPTO_API_KEY in configuration: pyMUZ config set --id USPTO_API_KEY --info your_api_key
 Refer to https://data.uspto.gov/apis/getting-started for more information.""")
 
     s.mount("https://", HTTPAdapter(max_retries=retry))

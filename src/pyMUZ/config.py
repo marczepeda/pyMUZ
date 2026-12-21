@@ -45,6 +45,24 @@ def save_config(config):
         json.dump(config, file, indent=4)
 
 # Information
+# Identifiers whose values must never be echoed to the terminal
+_SENSITIVE = ("key", "token", "secret", "password", "passwd", "credential")
+
+def _is_sensitive(id: str) -> bool:
+    """_is_sensitive(): True if an identifier names a credential"""
+    return any(word in str(id).lower() for word in _SENSITIVE)
+
+def _mask(id: str, info):
+    """_mask(): redact a value for display if its identifier names a credential"""
+    if not _is_sensitive(id) or not isinstance(info, str) or not info:
+        return info
+    return f"<set: {len(info)} chars, ...{info[-4:]}>" if len(info) > 8 else "<set>"
+
+def _mask_config(config: dict) -> dict:
+    """_mask_config(): redact every credential value in a configuration mapping"""
+    return {k: (_mask(k, v) if isinstance(v, str) else v) for k, v in config.items()}
+
+
 def get_info(id: str=None):
     """
     get_info(): Retrieve information based on id
@@ -59,8 +77,8 @@ def get_info(id: str=None):
     info = config.get(id, None)
 
     # Report on information status
-    if info: print(f"Got {id}: {info}")
-    else: print(f"Configuration File:\n{json.dumps(config, indent=4)}")
+    if info: print(f"Got {id}: {_mask(id, info)}")
+    else: print(f"Configuration File:\n{json.dumps(_mask_config(config), indent=4)}")
     return info
 
 def set_info(id: str, info: str | dict | list | set | tuple):
@@ -80,7 +98,7 @@ def set_info(id: str, info: str | dict | list | set | tuple):
     config = load_config()
     config[id] = info
     save_config(config)
-    print(f"Set {id}: {info}")
+    print(f"Set {id}: {_mask(id, info)}")
 
 def del_info(id: str):
     """
