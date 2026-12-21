@@ -3,53 +3,52 @@ requires = ["setuptools>=61", "setuptools-scm>=8", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "ind"
+name = "pyMUZ"
 dynamic = ["version"]
-description = "Investigational New Drug (IND) Application"
+description = "Python Tools for MUZ"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { file = "LICENSE" }
 authors = [
   { name = "Marcanthony Zepeda", email = "marczepeda18@gmail.com" }
 ]
+classifiers = [
+  "License :: OSI Approved :: GNU General Public License v3 or later (GPLv3+)",
+  "Programming Language :: Python :: 3.11",
+  "Operating System :: OS Independent",
+]
 
 dependencies = [
   "numpy",
-  "matplotlib",
-  "seaborn",
   "pandas",
-  "requests",
   "scipy",
   "statsmodels",
-  "scikit-learn",
-  "adjustText",
+  "matplotlib",
+  "seaborn",
+  "mpld3",
+  "pillow",
+  "biopython",
+  "requests",
+  "urllib3",
   "argcomplete",
   "rich",
   "rich-argparse",
-  "pytest",
   "pyyaml",
-  "biopython"
+  "psutil",
+  "mdanalysis",
+  "secstructartist",
+  "selenium",
 ]
-
-classifiers = [
-  "Programming Language :: Python :: 3",
-  "Operating System :: OS Independent"
-]
-
-[project.scripts]
-ind = "ind.main:main"
-
-[project.urls]
-Homepage = "https://github.com/marczepeda/ind"
-Repository = "https://github.com/marczepeda/ind"
-Issues = "https://github.com/marczepeda/ind/issues"
-Documentation = "https://github.com/marczepeda/ind#readme"
 
 [project.optional-dependencies]
-dev = [
-  "pytest",
-  "responses>=0.25",
-]
+dev = ["pytest"]
+
+[project.scripts]
+pyMUZ = "pyMUZ.main:main"
+
+[project.urls]
+Homepage = "https://github.com/marczepeda/pyMUZ"
+Repository = "https://github.com/marczepeda/pyMUZ"
 
 [tool.setuptools]
 package-dir = {"" = "src"}
@@ -59,10 +58,10 @@ include-package-data = true
 where = ["src"]
 
 [tool.setuptools.package-data]
-"ind.resources" = ["icon/*"]
-"ind.scripts" = ["*.sh"]
+"pyMUZ.resources" = ["icon/*"]
+"pyMUZ.scripts" = ["*.sh"]
 
 [tool.setuptools_scm]
 version_scheme = "post-release"
 local_scheme = "no-local-version"
-write_to = "src/ind/_version.py"
+write_to = "src/pyMUZ/_version.py"
