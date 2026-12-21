@@ -2256,7 +2256,8 @@ def stack(df: pd.DataFrame,x='sample',y='fraction',cols='edit',cutoff=0.01,cols_
         positions = list()
         for geno in genotypes:
             numbers = re.findall(r'\d+\.?\d*', geno)
-            if len(numbers)==0: positions.append(100000) # Places WT and Indel at the end
+            if geno==f'<{cutoff}':positions.append(100001) # Places <cutoff at the end
+            elif len(numbers)==0: positions.append(100000) # Places WT and Indel at the end
             else: positions.append(sum([int(n) for n in numbers])/len(numbers))
         assign = pd.DataFrame({'positions':positions,
                                'genotypes':genotypes})

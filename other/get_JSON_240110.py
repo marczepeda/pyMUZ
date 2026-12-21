@@ -41,7 +41,7 @@ def get_payload_local(file_path: str):
         - payload: Python dictionary containing data from JSON file
         - get: list of data
 '''
-def get_results(payload: dict(), get: list()):
+def get_results(payload: dict, get: list):
     
     # Fill output data frame with "get" values within "results"
     df = pd.DataFrame(columns=get)

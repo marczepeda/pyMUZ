@@ -61,7 +61,7 @@
     cd git
     conda activate pyMUZ
     pip uninstall pyMUZ # Enter 'Y' when prompted
-    rm -r pyMUZ # Enter 'Y' three times to completely remove the folder
+    rm -rf pyMUZ
     ```
 2. Clone pyMUZ from github and install pyMUZ:
     ```shell
